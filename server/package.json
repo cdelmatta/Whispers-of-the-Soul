@@ -1,0 +1,29 @@
+{
+  "name": "whispers-of-the-soul-server",
+  "version": "1.0.0",
+  "description": "Servidor autoritativo do MMORPG Whispers of the Soul",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "keywords": [
+    "mmorpg",
+    "websocket",
+    "nodejs",
+    "ws",
+    "postgresql"
+  ],
+  "author": "Calebe",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.4.2",
+    "pg": "^8.21.0",
+    "ws": "^8.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

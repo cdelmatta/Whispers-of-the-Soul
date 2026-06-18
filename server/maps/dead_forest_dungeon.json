@@ -1,0 +1,609 @@
+{
+  "id": "dead_forest_dungeon",
+  "name": "Dead Forest Catacombs",
+  "chunkColumns": 8,
+  "chunkRows": 8,
+  "chunkSize": 16,
+  "tileSize": 32,
+  "width": 4096,
+  "height": 4096,
+  "rooms": [
+    {
+      "id": "entrance",
+      "type": "entrance",
+      "x": 2,
+      "y": 4,
+      "w": 12,
+      "h": 9,
+      "center": {
+        "x": 8,
+        "y": 8
+      }
+    },
+    {
+      "id": "guard_01",
+      "type": "combat",
+      "x": 21,
+      "y": 5,
+      "w": 14,
+      "h": 10,
+      "center": {
+        "x": 28,
+        "y": 10
+      }
+    },
+    {
+      "id": "library",
+      "type": "lore",
+      "x": 45,
+      "y": 4,
+      "w": 13,
+      "h": 12,
+      "center": {
+        "x": 51,
+        "y": 10
+      }
+    },
+    {
+      "id": "crypt_01",
+      "type": "combat",
+      "x": 72,
+      "y": 6,
+      "w": 14,
+      "h": 10,
+      "center": {
+        "x": 79,
+        "y": 11
+      }
+    },
+    {
+      "id": "treasure_01",
+      "type": "treasure",
+      "x": 101,
+      "y": 4,
+      "w": 17,
+      "h": 12,
+      "center": {
+        "x": 109,
+        "y": 10
+      }
+    },
+    {
+      "id": "hall_01",
+      "type": "combat",
+      "x": 7,
+      "y": 26,
+      "w": 17,
+      "h": 13,
+      "center": {
+        "x": 15,
+        "y": 32
+      }
+    },
+    {
+      "id": "shrine",
+      "type": "shrine",
+      "x": 35,
+      "y": 28,
+      "w": 15,
+      "h": 11,
+      "center": {
+        "x": 42,
+        "y": 33
+      }
+    },
+    {
+      "id": "elite_01",
+      "type": "elite",
+      "x": 62,
+      "y": 24,
+      "w": 18,
+      "h": 14,
+      "center": {
+        "x": 71,
+        "y": 31
+      }
+    },
+    {
+      "id": "armory",
+      "type": "treasure",
+      "x": 94,
+      "y": 27,
+      "w": 20,
+      "h": 12,
+      "center": {
+        "x": 104,
+        "y": 33
+      }
+    },
+    {
+      "id": "cavern_01",
+      "type": "combat",
+      "x": 4,
+      "y": 53,
+      "w": 16,
+      "h": 15,
+      "center": {
+        "x": 12,
+        "y": 60
+      }
+    },
+    {
+      "id": "cavern_02",
+      "type": "combat",
+      "x": 30,
+      "y": 55,
+      "w": 18,
+      "h": 13,
+      "center": {
+        "x": 39,
+        "y": 61
+      }
+    },
+    {
+      "id": "well",
+      "type": "event",
+      "x": 58,
+      "y": 51,
+      "w": 16,
+      "h": 18,
+      "center": {
+        "x": 66,
+        "y": 60
+      }
+    },
+    {
+      "id": "crypt_02",
+      "type": "combat",
+      "x": 89,
+      "y": 54,
+      "w": 24,
+      "h": 15,
+      "center": {
+        "x": 101,
+        "y": 61
+      }
+    },
+    {
+      "id": "prison",
+      "type": "combat",
+      "x": 10,
+      "y": 84,
+      "w": 17,
+      "h": 15,
+      "center": {
+        "x": 18,
+        "y": 91
+      }
+    },
+    {
+      "id": "elite_02",
+      "type": "elite",
+      "x": 41,
+      "y": 82,
+      "w": 18,
+      "h": 17,
+      "center": {
+        "x": 50,
+        "y": 90
+      }
+    },
+    {
+      "id": "crossroads",
+      "type": "hub",
+      "x": 69,
+      "y": 86,
+      "w": 17,
+      "h": 13,
+      "center": {
+        "x": 77,
+        "y": 92
+      }
+    },
+    {
+      "id": "treasure_02",
+      "type": "treasure",
+      "x": 100,
+      "y": 80,
+      "w": 18,
+      "h": 20,
+      "center": {
+        "x": 109,
+        "y": 90
+      }
+    },
+    {
+      "id": "antechamber",
+      "type": "combat",
+      "x": 6,
+      "y": 110,
+      "w": 21,
+      "h": 12,
+      "center": {
+        "x": 16,
+        "y": 116
+      }
+    },
+    {
+      "id": "ritual",
+      "type": "event",
+      "x": 40,
+      "y": 108,
+      "w": 18,
+      "h": 14,
+      "center": {
+        "x": 49,
+        "y": 115
+      }
+    },
+    {
+      "id": "boss_gate",
+      "type": "elite",
+      "x": 72,
+      "y": 109,
+      "w": 20,
+      "h": 13,
+      "center": {
+        "x": 82,
+        "y": 115
+      }
+    },
+    {
+      "id": "boss",
+      "type": "boss",
+      "x": 103,
+      "y": 105,
+      "w": 20,
+      "h": 18,
+      "center": {
+        "x": 113,
+        "y": 114
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "player_spawn_8_8",
+      "type": "player_spawn",
+      "x": 272,
+      "y": 272,
+      "properties": {
+        "roomId": "entrance"
+      }
+    },
+    {
+      "id": "mob_spawn_26_10",
+      "type": "mob_spawn",
+      "x": 848,
+      "y": 336,
+      "properties": {
+        "roomId": "guard_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_30_11",
+      "type": "mob_spawn",
+      "x": 976,
+      "y": 368,
+      "properties": {
+        "roomId": "guard_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_77_11",
+      "type": "mob_spawn",
+      "x": 2480,
+      "y": 368,
+      "properties": {
+        "roomId": "crypt_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_81_12",
+      "type": "mob_spawn",
+      "x": 2608,
+      "y": 400,
+      "properties": {
+        "roomId": "crypt_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "chest_109_10",
+      "type": "chest",
+      "x": 3504,
+      "y": 336,
+      "properties": {
+        "roomId": "treasure_01",
+        "lootTier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_13_32",
+      "type": "mob_spawn",
+      "x": 432,
+      "y": 1040,
+      "properties": {
+        "roomId": "hall_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_17_33",
+      "type": "mob_spawn",
+      "x": 560,
+      "y": 1072,
+      "properties": {
+        "roomId": "hall_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "shrine_42_33",
+      "type": "shrine",
+      "x": 1360,
+      "y": 1072,
+      "properties": {
+        "roomId": "shrine"
+      }
+    },
+    {
+      "id": "mob_spawn_69_31",
+      "type": "mob_spawn",
+      "x": 2224,
+      "y": 1008,
+      "properties": {
+        "roomId": "elite_01",
+        "tier": 2
+      }
+    },
+    {
+      "id": "elite_spawn_73_31",
+      "type": "elite_spawn",
+      "x": 2352,
+      "y": 1008,
+      "properties": {
+        "roomId": "elite_01",
+        "tier": 2
+      }
+    },
+    {
+      "id": "door_63_31",
+      "type": "door",
+      "x": 2032,
+      "y": 1008,
+      "properties": {
+        "roomId": "elite_01"
+      }
+    },
+    {
+      "id": "chest_104_33",
+      "type": "chest",
+      "x": 3344,
+      "y": 1072,
+      "properties": {
+        "roomId": "armory",
+        "lootTier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_10_60",
+      "type": "mob_spawn",
+      "x": 336,
+      "y": 1936,
+      "properties": {
+        "roomId": "cavern_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_14_61",
+      "type": "mob_spawn",
+      "x": 464,
+      "y": 1968,
+      "properties": {
+        "roomId": "cavern_01",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_37_61",
+      "type": "mob_spawn",
+      "x": 1200,
+      "y": 1968,
+      "properties": {
+        "roomId": "cavern_02",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_41_62",
+      "type": "mob_spawn",
+      "x": 1328,
+      "y": 2000,
+      "properties": {
+        "roomId": "cavern_02",
+        "tier": 1
+      }
+    },
+    {
+      "id": "shrine_66_60",
+      "type": "shrine",
+      "x": 2128,
+      "y": 1936,
+      "properties": {
+        "roomId": "well"
+      }
+    },
+    {
+      "id": "mob_spawn_99_61",
+      "type": "mob_spawn",
+      "x": 3184,
+      "y": 1968,
+      "properties": {
+        "roomId": "crypt_02",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_103_62",
+      "type": "mob_spawn",
+      "x": 3312,
+      "y": 2000,
+      "properties": {
+        "roomId": "crypt_02",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_16_91",
+      "type": "mob_spawn",
+      "x": 528,
+      "y": 2928,
+      "properties": {
+        "roomId": "prison",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_20_92",
+      "type": "mob_spawn",
+      "x": 656,
+      "y": 2960,
+      "properties": {
+        "roomId": "prison",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_48_90",
+      "type": "mob_spawn",
+      "x": 1552,
+      "y": 2896,
+      "properties": {
+        "roomId": "elite_02",
+        "tier": 2
+      }
+    },
+    {
+      "id": "elite_spawn_52_90",
+      "type": "elite_spawn",
+      "x": 1680,
+      "y": 2896,
+      "properties": {
+        "roomId": "elite_02",
+        "tier": 2
+      }
+    },
+    {
+      "id": "door_42_90",
+      "type": "door",
+      "x": 1360,
+      "y": 2896,
+      "properties": {
+        "roomId": "elite_02"
+      }
+    },
+    {
+      "id": "chest_109_90",
+      "type": "chest",
+      "x": 3504,
+      "y": 2896,
+      "properties": {
+        "roomId": "treasure_02",
+        "lootTier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_14_116",
+      "type": "mob_spawn",
+      "x": 464,
+      "y": 3728,
+      "properties": {
+        "roomId": "antechamber",
+        "tier": 1
+      }
+    },
+    {
+      "id": "mob_spawn_18_117",
+      "type": "mob_spawn",
+      "x": 592,
+      "y": 3760,
+      "properties": {
+        "roomId": "antechamber",
+        "tier": 1
+      }
+    },
+    {
+      "id": "shrine_49_115",
+      "type": "shrine",
+      "x": 1584,
+      "y": 3696,
+      "properties": {
+        "roomId": "ritual"
+      }
+    },
+    {
+      "id": "mob_spawn_80_115",
+      "type": "mob_spawn",
+      "x": 2576,
+      "y": 3696,
+      "properties": {
+        "roomId": "boss_gate",
+        "tier": 2
+      }
+    },
+    {
+      "id": "elite_spawn_84_115",
+      "type": "elite_spawn",
+      "x": 2704,
+      "y": 3696,
+      "properties": {
+        "roomId": "boss_gate",
+        "tier": 2
+      }
+    },
+    {
+      "id": "door_73_115",
+      "type": "door",
+      "x": 2352,
+      "y": 3696,
+      "properties": {
+        "roomId": "boss_gate"
+      }
+    },
+    {
+      "id": "boss_spawn_113_114",
+      "type": "boss_spawn",
+      "x": 3632,
+      "y": 3664,
+      "properties": {
+        "roomId": "boss",
+        "tier": 5
+      }
+    },
+    {
+      "id": "stairs_down_120_120",
+      "type": "stairs_down",
+      "x": 3856,
+      "y": 3856,
+      "properties": {
+        "roomId": "boss",
+        "targetMap": "deeper_dungeon"
+      }
+    },
+    {
+      "id": "door_104_114",
+      "type": "door",
+      "x": 3344,
+      "y": 3664,
+      "properties": {
+        "roomId": "boss",
+        "lockedBy": "boss_key"
+      }
+    }
+  ]
+}

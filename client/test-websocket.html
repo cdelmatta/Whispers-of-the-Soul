@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste WebSocket</title>
+</head>
+<body>
+    <h1>Teste WebSocket - Whispers of the Soul</h1>
+
+    <script>
+        const socket = new WebSocket("ws://127.0.0.1:3000");
+
+        socket.onopen = () => {
+            console.log("Conectado ao servidor!");
+
+            socket.send(JSON.stringify({
+                tipo: "chat",
+                texto: "Olá, servidor!"
+            }));
+        };
+
+        socket.onmessage = (event) => {
+            console.log("Mensagem do servidor:", JSON.parse(event.data));
+        };
+
+        socket.onclose = () => {
+            console.log("Conexão fechada.");
+        };
+
+        socket.onerror = (error) => {
+            console.log("Erro no WebSocket:", error);
+        };
+    </script>
+</body>
+</html>

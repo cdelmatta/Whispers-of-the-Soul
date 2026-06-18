@@ -1,0 +1,17 @@
+{
+  "name": "whispers-of-the-soul-client",
+  "version": "1.0.0",
+  "description": "Cliente visual do MMORPG Whispers of the Soul",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
