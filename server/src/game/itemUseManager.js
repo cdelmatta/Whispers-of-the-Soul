@@ -1,9 +1,11 @@
 import { getInventory, getInventoryItem, removeItemFromInventory } from "./inventoryManager.js";
 import { healPlayer } from "./playerManager.js";
 
+// Identificadores e efeitos do consumivel de cura usado pelo jogo.
 const HEALTH_POTION_ITEM_ID = 3;
 const HEALTH_POTION_HEAL = 20;
 
+// Consome um item do inventario se ele puder ser usado no estado atual do jogador.
 export async function useInventoryItem(player, inventoryId) {
     if (!player) {
         return { success: false, tipo: "itemUsed", reason: "player_not_found" };
@@ -47,6 +49,7 @@ export async function useInventoryItem(player, inventoryId) {
     };
 }
 
+// Atalho para usar a primeira pocao de vida encontrada no inventario.
 export async function useHealthPotion(player) {
     if (!player) {
         return { success: false, tipo: "itemUsed", reason: "player_not_found" };

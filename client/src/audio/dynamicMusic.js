@@ -1,3 +1,4 @@
+// Configuracoes de musica gerada e transicoes por estado do jogo.
 const MUSIC_CONFIG = {
     login: {
         volume: 0.28,
@@ -77,6 +78,7 @@ const AUDIO_TRACKS = {
     }
 };
 
+// Controla trilhas musicais dinamicas, mudando tema conforme login, exploracao e combate.
 class DynamicMusic {
     constructor() {
         this.context = null;
@@ -89,6 +91,7 @@ class DynamicMusic {
         this.returnTimer = null;
     }
 
+    // Seleciona o proximo estado musical e decide entre audio gravado ou sintese procedural.
     play(state, options = {}) {
         const nextState = MUSIC_CONFIG[state] ? state : "exploration";
         this.pendingState = nextState;
@@ -120,6 +123,7 @@ class DynamicMusic {
         }
     }
 
+    // Tenta retomar o audio depois de um gesto do usuario, respeitando restricoes do navegador.
     async resume() {
         if (AUDIO_TRACKS[this.pendingState]) {
             await this.tryPlayAudioTrack();
@@ -135,6 +139,7 @@ class DynamicMusic {
         this.switchTrack(this.pendingState, 1.2);
     }
 
+    // Cria AudioContext e master gain apenas quando o cliente realmente precisa tocar audio.
     ensureContext() {
         if (this.context) return;
 
@@ -146,6 +151,7 @@ class DynamicMusic {
         this.bindUnlock();
     }
 
+    // Registra eventos de desbloqueio de audio em click ou teclado.
     bindUnlock() {
         if (this.unlockBound) return;
 
@@ -161,6 +167,7 @@ class DynamicMusic {
         window.addEventListener("keydown", unlock, { once: true });
     }
 
+    // Faz crossfade entre trilhas sintetizadas.
     switchTrack(state, fadeSeconds) {
         if (this.currentTrack?.state === state) return;
 
@@ -194,6 +201,7 @@ class DynamicMusic {
         this.scheduleLoop(this.currentTrack, config);
     }
 
+    // Faz crossfade entre arquivos de audio pre-renderizados.
     switchAudioTrack(state, fadeSeconds) {
         const config = AUDIO_TRACKS[state];
 
@@ -274,6 +282,7 @@ class DynamicMusic {
         }, 50);
     }
 
+    // Reagenda infinitamente o loop musical do estado atual.
     scheduleLoop(track, config) {
         const schedule = () => {
             if (this.currentTrack !== track) return;
@@ -286,6 +295,7 @@ class DynamicMusic {
         schedule();
     }
 
+    // Monta o arranjo basico da musica combinando melodia, baixo, pad e pulsos.
     schedulePattern(destination, config, startTime) {
         const step = config.loopSeconds / config.notes.length;
 
@@ -400,4 +410,5 @@ function toFrequency(root, semitoneOffset) {
     return root * Math.pow(2, semitoneOffset / 12);
 }
 
+// Singleton compartilhado entre as cenas para manter a musica consistente.
 export const dynamicMusic = new DynamicMusic();

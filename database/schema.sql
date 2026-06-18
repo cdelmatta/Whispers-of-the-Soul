@@ -1,8 +1,3 @@
-DROP TABLE IF EXISTS inventories;
-DROP TABLE IF EXISTS characters;
-DROP TABLE IF EXISTS items;
-DROP TABLE IF EXISTS accounts;
-
 CREATE TABLE accounts (
     id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,

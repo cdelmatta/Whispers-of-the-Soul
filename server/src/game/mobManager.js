@@ -4,11 +4,13 @@ import { getSkillDefinition } from "./skillDefinitions.js";
 import { markPlayerDead } from "./playerManager.js";
 import { createMobDrop } from "./lootManager.js";
 
+// Estado em memoria dos mobs ativos no servidor.
 const mobs = {};
 const MOB_COLLISION_DISTANCE = 28;
 const DEFAULT_MAP = "dead_forest";
 const MOB_RESPAWN_TIME = 12;
 
+// Estatisticas base por tipo de spawn do dungeon.
 const MOB_TEMPLATES = {
     mob_spawn: {
         name: "Sussurro Vazio",
@@ -68,6 +70,7 @@ function getDistance(a, b) {
     return Math.sqrt(getDistanceSquared(a, b));
 }
 
+// Cria a entidade de mob a partir de um ponto de spawn do mapa.
 function createMobFromSpawn(spawn, index) {
     const template = MOB_TEMPLATES[spawn.type] ?? MOB_TEMPLATES.mob_spawn;
     const tier = spawn.properties?.tier ?? 1;
@@ -106,6 +109,7 @@ function createMobFromSpawn(spawn, index) {
     };
 }
 
+// Inicializa todos os mobs uma unica vez quando o mundo precisa deles.
 export function initializeMobs() {
     if (Object.keys(mobs).length > 0) return;
 
@@ -117,10 +121,12 @@ export function initializeMobs() {
     console.log(`[MOBS] Mobs criados: ${Object.keys(mobs).length}`);
 }
 
+// Exponde a colecao viva de mobs para o restante do servidor.
 export function getMobs() {
     return mobs;
 }
 
+// Atualiza IA, perseguicao, ataque e respawn dos mobs a cada tick do mundo.
 export function updateMobs(deltaTime, players) {
     initializeMobs();
 
@@ -156,6 +162,7 @@ export function updateMobs(deltaTime, players) {
     });
 }
 
+// Controla o contador de respawn e restaura o mob quando o tempo termina.
 function updateDeadMob(mob, deltaTime) {
     mob.respawnTimer = Math.max(0, mob.respawnTimer - deltaTime);
 
@@ -174,6 +181,7 @@ function updateDeadMob(mob, deltaTime) {
     console.log(`[MOB RESPAWN] ${mob.name} renasceu.`);
 }
 
+// Escolhe o jogador mais proximo dentro do alcance de aggro.
 function findTargetPlayer(mob, players) {
     let bestTarget = null;
     let bestDistanceSquared = mob.aggroRange * mob.aggroRange;
@@ -192,6 +200,7 @@ function findTargetPlayer(mob, players) {
     return bestTarget;
 }
 
+// Faz o mob voltar ao ponto de origem quando perde o alvo.
 function returnToSpawn(mob, deltaTime) {
     if (getDistance(mob, { x: mob.spawnX, y: mob.spawnY }) < 2) {
         mob.x = mob.spawnX;
@@ -202,6 +211,7 @@ function returnToSpawn(mob, deltaTime) {
     moveMobToward(mob, mob.spawnX, mob.spawnY, deltaTime);
 }
 
+// Move o mob tentando varias direcoes para contornar bloqueios simples do mapa.
 function moveMobToward(mob, x, y, deltaTime) {
     const dx = x - mob.x;
     const dy = y - mob.y;
@@ -250,6 +260,7 @@ function moveMobToward(mob, x, y, deltaTime) {
     mob.y = bestMove.y;
 }
 
+// Impede mobs de sobrepor uns aos outros durante a movimentacao.
 function isMobPositionOccupied(x, y, ignoredMobId) {
     return Object.values(mobs).some((mob) => {
         if (mob.id === ignoredMobId || !mob.alive) return false;
@@ -261,6 +272,7 @@ function isMobPositionOccupied(x, y, ignoredMobId) {
     });
 }
 
+// Aplica o dano do mob no jogador e verifica morte.
 function attackPlayer(mob, player) {
     if (mob.attackTimer > 0) return;
 
@@ -280,6 +292,7 @@ function attackPlayer(mob, player) {
     }
 }
 
+// Processa um ataque do jogador contra um mob, incluindo mana, cooldown e recompensa.
 export function attackMob(player, targetId, skillId = "fireball") {
     initializeMobs();
 
@@ -377,6 +390,7 @@ export function attackMob(player, targetId, skillId = "fireball") {
     return result;
 }
 
+// Centraliza respostas de erro do combate em um formato consistente.
 function createCombatFailure(reason, extra = {}) {
     return {
         tipo: "combatResult",
@@ -386,6 +400,7 @@ function createCombatFailure(reason, extra = {}) {
     };
 }
 
+// Remove campos internos e prepara o estado do mob para envio ao cliente.
 export function toPublicMobState(mob) {
     return {
         id: mob.id,

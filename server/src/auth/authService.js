@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import { pool } from "../database/db.js";
 
+// Estado inicial aplicado ao personagem no momento do cadastro.
 const INITIAL_CHARACTER = {
     level: 1,
     xp: 0,
@@ -18,6 +19,7 @@ const INITIAL_CHARACTER = {
     intelligence: 4
 };
 
+// Itens entregues automaticamente para o jogador comecar a experiencia.
 const INITIAL_ITEMS = [
     { itemId: 1, quantity: 1 },
     { itemId: 2, quantity: 1 },
@@ -25,6 +27,7 @@ const INITIAL_ITEMS = [
     { itemId: 4, quantity: 5 }
 ];
 
+// Faz o login buscando a conta no banco e comparando a senha digitada com o hash salvo.
 export async function loginAccount(username, password) {
     const typedUsername = normalizeName(username);
 
@@ -96,6 +99,7 @@ export async function loginAccount(username, password) {
     };
 }
 
+// Cria conta, personagem inicial e inventario padrao dentro de uma transacao.
 export async function registerAccount(username, password, characterName) {
     const normalizedUsername = normalizeName(username);
     const normalizedCharacterName = normalizeName(characterName);
@@ -234,6 +238,7 @@ export async function registerAccount(username, password, characterName) {
     }
 }
 
+// Normaliza entradas de texto para evitar espacos extras e valores nulos.
 function normalizeName(value) {
     return String(value ?? "").trim();
 }

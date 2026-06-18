@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
+// Tamanho do mundo em tiles e chunks, usado para traduzir coordenadas para o mapa.
 const TILE_SIZE = 32;
 const CHUNK_TILES = 16;
 const CHUNK_SIZE = TILE_SIZE * CHUNK_TILES;
@@ -16,6 +17,7 @@ let minChunkY = 0;
 let maxChunkX = 0;
 let maxChunkY = 0;
 
+// Carrega os chunks exportados pelo cliente e extrai apenas a camada de colisao.
 function loadChunks() {
     if (!fs.existsSync(mapsDir)) {
         console.warn(`[MAP] Pasta de chunks nao encontrada: ${mapsDir}`);
@@ -50,6 +52,7 @@ function loadChunks() {
     console.log(`[MAP] Chunks de colisao carregados: ${chunks.size}`);
 }
 
+// Verifica se um tile especifico esta bloqueado pela camada de paredes.
 function isTileBlocked(x, y) {
     const chunkX = Math.floor(x / CHUNK_SIZE);
     const chunkY = Math.floor(y / CHUNK_SIZE);
@@ -71,6 +74,7 @@ function isTileBlocked(x, y) {
     return chunk.walls[tileY * chunk.width + tileX] === 2;
 }
 
+// Faz teste de colisao considerando os quatro cantos do raio do personagem.
 export function isPositionBlocked(x, y, radius = PLAYER_RADIUS) {
     return (
         isTileBlocked(x - radius, y - radius) ||
@@ -80,6 +84,7 @@ export function isPositionBlocked(x, y, radius = PLAYER_RADIUS) {
     );
 }
 
+// Calcula os limites do mapa inteiro a partir dos chunks carregados.
 export function getWorldBounds() {
     return {
         minX: minChunkX * CHUNK_SIZE,

@@ -1,6 +1,9 @@
 let socket = null;
 let messageHandler = null;
+// Endereco do backend em tempo real usado pelo cliente.
+const serverUrl = "ws://127.0.0.1:3001";
 
+// Abre a conexao WebSocket e registra o callback central que recebe mensagens do servidor.
 export function connectToServer(onMessage) {
     messageHandler = onMessage;
 
@@ -8,7 +11,7 @@ export function connectToServer(onMessage) {
         return;
     }
 
-    socket = new WebSocket("ws://127.0.0.1:3000");
+    socket = new WebSocket(serverUrl);
 
     socket.onopen = () => {
         console.log("[CLIENT] Conectado ao servidor WebSocket");
@@ -31,10 +34,12 @@ export function connectToServer(onMessage) {
     };
 }
 
+// Permite trocar o consumidor das mensagens quando a cena ativa muda.
 export function setMessageHandler(onMessage) {
     messageHandler = onMessage;
 }
 
+// Envia mensagens serializadas para o servidor somente quando a conexao esta aberta.
 export function sendMessage(message) {
     if (!socket || socket.readyState !== WebSocket.OPEN) {
         return;

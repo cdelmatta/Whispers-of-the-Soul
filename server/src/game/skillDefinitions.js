@@ -1,3 +1,4 @@
+// Catalogo de habilidades disponiveis para combate do jogador.
 export const SKILLS = {
     basic_attack: {
         id: "basic_attack",
@@ -67,10 +68,12 @@ export const SKILLS = {
     }
 };
 
+// Retorna a skill pedida ou cai no ataque basico como fallback seguro.
 export function getSkillDefinition(skillId) {
     return SKILLS[skillId] ?? SKILLS.basic_attack;
 }
 
+// Organiza as skills por slot para facilitar o consumo pelo cliente.
 export function getSkillsBySlot() {
     return Object.fromEntries(
         Object.values(SKILLS)

@@ -8,18 +8,21 @@ import { createInventoryDrop, openChest, pickupDrop, takeChestItem } from "../ga
 import { useHealthPotion, useInventoryItem } from "../game/itemUseManager.js";
 import { acceptQuest, updateQuestOnMobKilled } from "../game/questManager.js";
 
+// Instancia unica do servidor WebSocket usada para aceitar conexoes e fazer broadcast.
 let wss = null;
 
 function generateConnectionId() {
     return Math.random().toString(36).substring(2, 10);
 }
 
+// Recebe cada mensagem bruta do cliente, valida o JSON e despacha para a acao do jogo correspondente.
 async function handleMessage(connectionId, ws, data) {
     let message = null;
 
     try {
         message = JSON.parse(data);
     } catch (error) {
+        // Primeiro pacote enviado ao cliente para confirmar a conexao antes do login.
         ws.send(JSON.stringify({
             tipo: "error",
             message: "Mensagem inválida."
@@ -27,6 +30,7 @@ async function handleMessage(connectionId, ws, data) {
         return;
     }
 
+    // Login cria o jogador em memoria e devolve o estado inicial necessario para entrar no mundo.
     if (message.tipo === "login") {
         const result = await loginAccount(message.username, message.password);
 
@@ -60,6 +64,7 @@ async function handleMessage(connectionId, ws, data) {
         return;
     }
 
+    // Registro cria conta e personagem, depois reaproveita o mesmo fluxo de entrada do login.
     if (message.tipo === "register") {
         const result = await registerAccount(message.username, message.password, message.characterName);
 
@@ -93,6 +98,7 @@ async function handleMessage(connectionId, ws, data) {
         return;
     }
 
+    // Qualquer acao apos este ponto exige um cliente autenticado.
     if (!ws.isAuthenticated) {
         ws.send(JSON.stringify({
             tipo: "error",
@@ -215,6 +221,7 @@ async function handleMessage(connectionId, ws, data) {
     console.log(`[MESSAGE] ${connectionId}:`, message);
 }
 
+// Envia uma mesma mensagem para todos os clientes conectados.
 function broadcast(message) {
     const data = JSON.stringify(message);
 
@@ -225,6 +232,7 @@ function broadcast(message) {
     });
 }
 
+// Padroniza mensagens que controlam troca de trilha sonora no cliente.
 function createMusicState(state, options = {}) {
     return {
         tipo: "musicState",
@@ -233,7 +241,8 @@ function createMusicState(state, options = {}) {
     };
 }
 
-export function startWebSocketServer(port = 3000) {
+export function startWebSocketServer(port = 3001) {
+    // Sobe o servidor na porta configurada e passa a aceitar novas conexoes.
     wss = new WebSocketServer({ port: port });
 
     console.log(`[WEBSOCKET] Servidor iniciado na porta ${port}`);
@@ -252,27 +261,32 @@ export function startWebSocketServer(port = 3000) {
             message: "Conectado ao servidor. Faça login."
         }));
 
+        // Cada mensagem recebida do cliente volta para o despachante principal.
         ws.on("message", (data) => {
             handleMessage(connectionId, ws, data);
         });
 
+        // Ao desconectar, removemos o jogador do estado em memoria do servidor.
         ws.on("close", () => {
             removePlayer(connectionId);
             console.log(`[WEBSOCKET] Conexão encerrada: ${connectionId}`);
         });
     });
 
+    // Loop principal do mundo: atualiza simulacao e envia snapshots frequentes aos clientes logados.
     setInterval(() => {
         updateWorld();
 
         wss.clients.forEach((client) => {
             if (client.readyState === 1 && client.isAuthenticated) {
+                // Alguns eventos, como morte do jogador, sao consumidos uma unica vez antes do snapshot.
                 const deathEvent = consumeDeathNotification(getPlayer(client.connectionId));
 
                 if (deathEvent) {
                     client.send(JSON.stringify(deathEvent));
                 }
 
+                // Cada cliente recebe apenas o recorte do mundo relevante para a propria conexao.
                 const state = JSON.stringify(getWorldStateForPlayer(client.connectionId));
                 client.send(state);
             }

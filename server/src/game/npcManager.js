@@ -3,6 +3,7 @@ import { getPlayerSpawnPoint } from "./dungeonData.js";
 const DEFAULT_MAP = "dead_forest";
 const npcs = {};
 
+// Texto introdutorio usado no primeiro NPC do jogo.
 const WELCOME_DIALOGUE = [
     "Bem-vindo a Whispers of the Soul, viajante. Você chegou a um mundo que esqueceu como amanhecer.",
     "Meu nome é Amanda. Eu guardo estas cinzas desde que os sinos das ruínas pararam de tocar.",
@@ -14,6 +15,7 @@ const WELCOME_DIALOGUE = [
     "Esta é sua primeira missão: encontre o Eco do Rei Sepulto e derrote-o. Eu sentirei quando o sussurro dele se apagar."
 ];
 
+// Cria NPCs fixos do mapa e posiciona o guia perto do spawn do jogador.
 export function initializeNpcs() {
     if (Object.keys(npcs).length > 0) return;
 
@@ -33,11 +35,13 @@ export function initializeNpcs() {
     console.log(`[NPCS] NPCs criados: ${Object.keys(npcs).length}`);
 }
 
+// Exponde o conjunto de NPCs ativos.
 export function getNpcs() {
     initializeNpcs();
     return npcs;
 }
 
+// Filtra o estado do NPC para o formato consumido pelo cliente.
 export function toPublicNpcState(npc) {
     return {
         id: npc.id,

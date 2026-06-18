@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { connectToServer, sendMessage } from "../network/socket.js";
 
+// Cena antiga de teste usada para validar movimento e sincronizacao basica de jogadores.
 export default class GameScene extends Phaser.Scene {
     constructor() {
         super("GameScene");
@@ -19,6 +20,7 @@ export default class GameScene extends Phaser.Scene {
     preload() {
     }
 
+    // Cria um mapa temporario simples e conecta ao servidor para testes de rede.
     create() {
         this.cameras.main.setBackgroundColor("#050505");
 
@@ -62,6 +64,7 @@ export default class GameScene extends Phaser.Scene {
         this.updateHud();
     }
 
+    // Desenha um cenario placeholder com grade para testes de navegacao.
     createTemporaryMap() {
         const graphics = this.add.graphics();
 
@@ -112,6 +115,7 @@ export default class GameScene extends Phaser.Scene {
         }
     }
 
+    // Trata apenas eventos essenciais para o prototipo antigo desta cena.
     handleServerMessage(data) {
     if (data.tipo === "connected") {
         console.log("[CLIENT] Conectado. Enviando login temporário...");
@@ -154,6 +158,7 @@ export default class GameScene extends Phaser.Scene {
         });
     }
 
+    // Cria buffers visuais para suavizar o movimento dos jogadores.
     syncVisualPlayers() {
         Object.keys(this.players).forEach((playerId) => {
             const serverPlayer = this.players[playerId];
@@ -173,6 +178,7 @@ export default class GameScene extends Phaser.Scene {
         });
     }
 
+    // Interpola o movimento recebido do servidor para evitar teleporte visual.
     updateVisualPlayers() {
         Object.keys(this.players).forEach((playerId) => {
             const serverPlayer = this.players[playerId];
@@ -198,6 +204,7 @@ export default class GameScene extends Phaser.Scene {
         });
     }
 
+    // Desenha circulos simples e nomes para cada jogador visivel.
     renderPlayers() {
         Object.keys(this.players).forEach((playerId) => {
             const player = this.players[playerId];

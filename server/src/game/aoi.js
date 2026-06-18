@@ -1,5 +1,6 @@
 const AOI_RADIUS = 900;
 
+// Calcula distancias sem raiz quadrada para deixar a checagem de visibilidade mais barata.
 function getDistanceSquared(a, b) {
     const dx = a.x - b.x;
     const dy = a.y - b.y;
@@ -7,6 +8,7 @@ function getDistanceSquared(a, b) {
     return dx * dx + dy * dy;
 }
 
+// Filtra o estado do jogador para enviar apenas os campos relevantes ao cliente.
 function toPublicPlayerState(player) {
     return {
         id: player.id,
@@ -29,6 +31,7 @@ function toPublicPlayerState(player) {
     };
 }
 
+// Retorna apenas jogadores que estao no mesmo mapa e dentro da area visivel do observador.
 export function getPlayersInAreaOfInterest(viewerId, players) {
     const viewer = players[viewerId];
 
@@ -54,6 +57,7 @@ export function getPlayersInAreaOfInterest(viewerId, players) {
     return visiblePlayers;
 }
 
+// Aplica a mesma regra de visibilidade para os mobs ativos.
 export function getMobsInAreaOfInterest(viewerId, players, mobs) {
     const viewer = players[viewerId];
 
@@ -79,6 +83,7 @@ export function getMobsInAreaOfInterest(viewerId, players, mobs) {
     return visibleMobs;
 }
 
+// Exibe apenas drops proximos para reduzir trafego e poluicao visual.
 export function getDropsInAreaOfInterest(viewerId, players, drops) {
     const viewer = players[viewerId];
 
@@ -96,6 +101,7 @@ export function getDropsInAreaOfInterest(viewerId, players, drops) {
     return visibleDrops;
 }
 
+// Exibe apenas baus que fazem sentido para o jogador naquele momento.
 export function getChestsInAreaOfInterest(viewerId, players, chests) {
     const viewer = players[viewerId];
 
@@ -113,6 +119,7 @@ export function getChestsInAreaOfInterest(viewerId, players, chests) {
     return visibleChests;
 }
 
+// NPCs tambem seguem a area de interesse para o cliente receber so o que esta perto.
 export function getNpcsInAreaOfInterest(viewerId, players, npcs) {
     const viewer = players[viewerId];
 
@@ -134,6 +141,7 @@ export function getNpcsInAreaOfInterest(viewerId, players, npcs) {
     return visibleNpcs;
 }
 
+// Gera dados simples de depuracao para acompanhar o que o sistema de AOI esta mostrando.
 export function getAoiDebugInfo(viewerId, players, mobs = {}) {
     return {
         radius: AOI_RADIUS,

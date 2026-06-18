@@ -3,6 +3,7 @@ import { pool } from "../database/db.js";
 import { getPlayerSpawnPoint } from "./dungeonData.js";
 import { applyXpGain, getXpRequiredForNextLevel } from "./levelSystem.js";
 
+// Estado em memoria de todos os jogadores conectados.
 const players = {};
 const PLAYER_COLLISION_DISTANCE = 36;
 const MANA_REGEN_PER_SECOND = 4;
@@ -10,6 +11,7 @@ const PLAYER_RESPAWN_TIME = 4;
 const SPAWN_SPACING = 48;
 const SPAWN_SEARCH_RINGS = 5;
 
+// Converte os dados persistidos do personagem em um jogador ativo dentro do mundo.
 export function createPlayerFromCharacter(connectionId, account, character) {
     const spawn = getPlayerSpawnPoint();
     const startPosition = getSafeSpawnPosition(character.x, character.y, connectionId);
@@ -67,18 +69,22 @@ export function createPlayerFromCharacter(connectionId, account, character) {
     return players[connectionId];
 }
 
+// Remove o jogador da memoria quando a conexao fecha.
 export function removePlayer(id) {
     delete players[id];
 }
 
+// Exponde todos os jogadores ativos para o loop do mundo.
 export function getPlayers() {
     return players;
 }
 
+// Busca um jogador especifico pela conexao.
 export function getPlayer(id) {
     return players[id];
 }
 
+// Define um novo destino de movimento validando limites, colisao e estado do jogador.
 export function setPlayerDestination(id, x, y) {
     const player = players[id];
 
@@ -117,6 +123,7 @@ export function setPlayerDestination(id, x, y) {
     return true;
 }
 
+// Atualiza regeneracao, cooldowns, respawn e movimento a cada tick.
 export function updatePlayers(deltaTime) {
     Object.values(players).forEach((player) => {
         if (player.dead) {
@@ -131,6 +138,7 @@ export function updatePlayers(deltaTime) {
     });
 }
 
+// Coloca o jogador em estado de morte e prepara o respawn.
 export function markPlayerDead(player) {
     if (!player || player.dead) return;
 
@@ -143,6 +151,7 @@ export function markPlayerDead(player) {
     player.skillCooldowns = {};
 }
 
+// Conta o tempo de respawn e restaura o jogador em um ponto seguro.
 function updateDeadPlayer(player, deltaTime) {
     player.respawnTimer = Math.max(0, player.respawnTimer - deltaTime);
 
@@ -164,6 +173,7 @@ function updateDeadPlayer(player, deltaTime) {
     persistPlayerSnapshot(player);
 }
 
+// Persiste alguns campos importantes apos o respawn para manter o banco sincronizado.
 async function persistPlayerSnapshot(player) {
     try {
         await pool.query(
@@ -175,6 +185,7 @@ async function persistPlayerSnapshot(player) {
     }
 }
 
+// Entrega ao cliente um unico aviso de morte por ciclo de respawn.
 export function consumeDeathNotification(player) {
     if (!player?.dead || player.deathNotified) {
         return null;
@@ -190,6 +201,7 @@ export function consumeDeathNotification(player) {
     };
 }
 
+// Soma XP e gold, processa level up e persiste a progressao principal.
 export async function addPlayerRewards(id, xp, gold) {
     const player = players[id];
 
@@ -227,6 +239,7 @@ export async function addPlayerRewards(id, xp, gold) {
     };
 }
 
+// Cura o jogador, respeitando morte e limite maximo de HP.
 export async function healPlayer(player, amount) {
     if (!player) {
         return { success: false, reason: "player_not_found" };
@@ -261,11 +274,13 @@ export async function healPlayer(player, amount) {
     };
 }
 
+// Guarda cooldowns por habilidade no estado do jogador.
 export function setPlayerSkillCooldown(player, skillId, cooldown) {
     player.skillCooldowns[skillId] = cooldown;
     player.attackTimer = Math.max(player.attackTimer, Math.min(cooldown, 0.35));
 }
 
+// Reduz cooldowns ativos e remove os que chegaram a zero.
 function updateSkillCooldowns(player, deltaTime) {
     Object.keys(player.skillCooldowns).forEach((skillId) => {
         player.skillCooldowns[skillId] = Math.max(0, player.skillCooldowns[skillId] - deltaTime);
@@ -276,6 +291,7 @@ function updateSkillCooldowns(player, deltaTime) {
     });
 }
 
+// Impede que dois jogadores ocupem praticamente o mesmo ponto.
 function isPositionOccupied(x, y, ignoredPlayerId) {
     return Object.values(players).some((player) => {
         if (player.id === ignoredPlayerId) return false;
@@ -287,6 +303,7 @@ function isPositionOccupied(x, y, ignoredPlayerId) {
     });
 }
 
+// Busca um ponto livre perto do spawn para evitar nascer dentro de parede ou outro jogador.
 function getSafeSpawnPosition(baseX, baseY, ignoredPlayerId) {
     const bounds = getWorldBounds();
     const candidates = [{ x: baseX, y: baseY }];
@@ -322,6 +339,7 @@ function degToRad(angle) {
     return angle * Math.PI / 180;
 }
 
+// Move o jogador em direcao ao destino com verificacao de bloqueio no caminho.
 function updatePlayerMovement(player, deltaTime) {
     const dx = player.targetX - player.x;
     const dy = player.targetY - player.y;

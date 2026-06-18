@@ -1,10 +1,12 @@
 import { getDungeonObjectsByType } from "./dungeonData.js";
 import { addItemToInventory, getInventory, removeItemFromInventory } from "./inventoryManager.js";
 
+// Distancia maxima para interagir com drops e baus.
 const LOOT_RANGE = 72;
 const drops = {};
 const chests = {};
 
+// Tabelas de recompensa por tipo de inimigo.
 const LOOT_TABLES = {
     mob_spawn: [
         { itemId: 4, min: 1, max: 2, chance: 0.9 },
@@ -23,6 +25,7 @@ const LOOT_TABLES = {
     ]
 };
 
+// Rotulos amigaveis usados nas mensagens enviadas ao cliente.
 const ITEM_LABELS = {
     1: "Espada Enferrujada",
     2: "Manto Rasgado",
@@ -35,10 +38,12 @@ function distance(a, b) {
     return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
+// Gera uma quantidade aleatoria dentro da faixa configurada na tabela de loot.
 function rollQuantity(entry) {
     return entry.min + Math.floor(Math.random() * (entry.max - entry.min + 1));
 }
 
+// Cria os baus fixos do mapa com conteudo inicial.
 export function initializeChests() {
     if (Object.keys(chests).length > 0) return;
 
@@ -63,6 +68,7 @@ export function initializeChests() {
     console.log(`[LOOT] Baus carregados: ${Object.keys(chests).length}`);
 }
 
+// Converte a morte de um mob em um drop fisico no chao.
 export function createMobDrop(mob) {
     const table = LOOT_TABLES[mob.type] ?? LOOT_TABLES.mob_spawn;
     const items = table
@@ -88,6 +94,7 @@ export function createMobDrop(mob) {
     return drops[id];
 }
 
+// Permite largar um item do inventario no mundo.
 export async function createInventoryDrop(player, inventoryId, x, y) {
     const result = await removeItemFromInventory(player.characterId, inventoryId, 1);
 
@@ -121,15 +128,18 @@ export async function createInventoryDrop(player, inventoryId, x, y) {
     };
 }
 
+// Exponde o estado atual dos drops vivos no mapa.
 export function getDrops() {
     return drops;
 }
 
+// Exponde os baus do dungeon, garantindo inicializacao previa.
 export function getChests() {
     initializeChests();
     return chests;
 }
 
+// Coleta todos os itens de um drop se o jogador estiver perto o bastante.
 export async function pickupDrop(player, dropId) {
     const drop = drops[dropId];
 
@@ -156,6 +166,7 @@ export async function pickupDrop(player, dropId) {
     };
 }
 
+// Abre um bau e devolve o conteudo visivel sem remover os itens ainda.
 export function openChest(player, chestId) {
     initializeChests();
     const chest = chests[chestId];
@@ -181,6 +192,7 @@ export function openChest(player, chestId) {
     };
 }
 
+// Transfere um item especifico do bau para o inventario do jogador.
 export async function takeChestItem(player, chestId, itemIndex) {
     initializeChests();
     const chest = chests[chestId];
@@ -218,6 +230,7 @@ export async function takeChestItem(player, chestId, itemIndex) {
     };
 }
 
+// Resume o estado de um drop para ser enviado ao cliente.
 export function toPublicDropState(drop) {
     return {
         id: drop.id,
@@ -227,6 +240,7 @@ export function toPublicDropState(drop) {
     };
 }
 
+// Resume o estado visual de um bau para o cliente.
 export function toPublicChestState(chest) {
     return {
         id: chest.id,

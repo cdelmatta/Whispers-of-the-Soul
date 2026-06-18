@@ -1,6 +1,7 @@
 const XP_CURVE_POWER = 1.1995;
 const XP_CURVE_GROWTH = 1.0885;
 
+// Calcula o XP necessario para o proximo nivel usando uma curva crescente.
 export function getXpRequiredForNextLevel(level) {
     const safeLevel = Math.max(1, Math.floor(Number(level) || 1));
 
@@ -21,6 +22,7 @@ export function getXpRequiredForNextLevel(level) {
     return Math.round(rawRequirement / 1000) * 1000;
 }
 
+// Aplica ganho de XP, processa multiplos level ups e devolve o novo estado.
 export function applyXpGain(level, currentXp, xpGained) {
     let nextLevel = Math.max(1, Math.floor(Number(level) || 1));
     let remainingXp = Math.max(0, Math.floor(Number(currentXp) || 0)) + Math.max(0, Math.floor(Number(xpGained) || 0));

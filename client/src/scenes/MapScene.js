@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { sendMessage, setMessageHandler } from "../network/socket.js";
 import { dynamicMusic } from "../audio/dynamicMusic.js";
 
+// Cena principal do jogo: renderiza mundo, HUD, combate, inventario e interacoes.
 export default class MapScene extends Phaser.Scene {
     constructor() {
         super("MapScene");
@@ -61,6 +62,7 @@ export default class MapScene extends Phaser.Scene {
         this.missingChunks = new Set();
     }
 
+    // Gera a lista de chunks esperados no mapa para o streaming local.
     createChunkKeys() {
         const keys = [];
 
@@ -73,6 +75,7 @@ export default class MapScene extends Phaser.Scene {
         return keys;
     }
 
+    // Recebe dados basicos do login antes da cena ser criada.
     init(data) {
         this.myPlayerId = data.playerId;
 
@@ -89,6 +92,7 @@ export default class MapScene extends Phaser.Scene {
         }
     }
 
+    // Carrega sprites, tiles, icones, efeitos e mapas usados na cena principal.
     preload() {
         this.load.image("worldTiles", "src/assets/tiles/world_tiles.png");
         this.load.spritesheet("playerWizard", "src/assets/player_wizard_sheet.png", {
@@ -138,6 +142,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Configura camera, HUD, input, barra de skills e canal de mensagens do servidor.
     create() {
         this.cameras.main.setBackgroundColor("#050505");
         dynamicMusic.play("exploration", { fadeSeconds: 2.2, autoReturn: false });
@@ -171,6 +176,7 @@ export default class MapScene extends Phaser.Scene {
         this.loadVisibleChunks();
     }
 
+    // Loop de renderizacao local: interpola entidades, atualiza HUD e carrega chunks proximos.
     update() {
         this.updateVisualPlayers();
         this.updateVisualMobs();
@@ -186,6 +192,7 @@ export default class MapScene extends Phaser.Scene {
         this.loadVisibleChunks();
     }
 
+    // Processa snapshots do mundo e eventos em tempo real vindos do backend.
     handleServerMessage(data) {
         if (data.tipo === "worldState") {
             this.players = data.players;
@@ -306,6 +313,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Envia ao servidor o destino clicado com limites do mundo aplicados no cliente.
     requestMove(x, y) {
         sendMessage({
             tipo: "move",
@@ -314,6 +322,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Decide se o clique esquerdo abre dialogo, coleta loot, abre bau ou ataca.
     handlePrimaryClick(x, y) {
         const npcId = this.findNpcAt(x, y);
 
@@ -359,6 +368,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Usa a skill do slot solicitado contra o alvo atual ou o alvo sob o cursor.
     castSkillSlot(slot) {
         const skill = this.skillsBySlot[slot];
 
@@ -443,6 +453,7 @@ export default class MapScene extends Phaser.Scene {
         return bestChestId;
     }
 
+    // Garante buffers visuais locais para interpolar jogadores recebidos do servidor.
     syncVisualPlayers() {
         Object.keys(this.players).forEach((playerId) => {
             const serverPlayer = this.players[playerId];
@@ -468,6 +479,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Interpola jogadores para suavizar movimento entre snapshots.
     updateVisualPlayers() {
         Object.keys(this.players).forEach((playerId) => {
             const serverPlayer = this.players[playerId];
@@ -504,6 +516,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Cria e atualiza sprites e nomes dos jogadores visiveis.
     renderPlayers() {
         Object.keys(this.players).forEach((playerId) => {
             const serverPlayer = this.players[playerId];
@@ -544,6 +557,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Cria e atualiza representacoes visuais dos mobs e suas barras de vida.
     renderMobs() {
         Object.keys(this.mobs).forEach((mobId) => {
             const mob = this.mobs[mobId];
@@ -1554,6 +1568,7 @@ export default class MapScene extends Phaser.Scene {
         });
     }
 
+    // Abre ou fecha o painel de inventario e pede estado atualizado ao servidor.
     toggleInventory() {
         if (this.inventoryPanel) {
             this.closeChestPanel();
@@ -1579,6 +1594,7 @@ export default class MapScene extends Phaser.Scene {
         this.renderInventoryPanel();
     }
 
+    // Desenha o inventario arrastavel com slots, icones e quantidades.
     renderInventoryPanel() {
         const x = 22;
         const y = 86;
@@ -1662,6 +1678,7 @@ export default class MapScene extends Phaser.Scene {
         this.inventoryPanel = container;
     }
 
+    // Desenha o painel do bau aberto e permite transferir itens para o inventario.
     renderChestPanel(chestId, contents = []) {
         this.chestPanel?.destroy();
         this.chestPanel = null;
@@ -1771,6 +1788,7 @@ export default class MapScene extends Phaser.Scene {
         }[item.itemId] ?? "itemDefault";
     }
 
+    // Inicia o arraste visual de um item do inventario ou do bau.
     startItemDrag(item, source, payload, pointer) {
         pointer.event?.stopPropagation();
         this.hideItemTooltip();
@@ -1796,6 +1814,7 @@ export default class MapScene extends Phaser.Scene {
         this.dragGhost?.container.setPosition(x, y);
     }
 
+    // Finaliza o arraste e decide se o item vai para o inventario ou vira drop no mundo.
     finishItemDrag(pointer, options = {}) {
         const drag = this.dragGhost;
 
@@ -1889,6 +1908,7 @@ export default class MapScene extends Phaser.Scene {
         };
     }
 
+    // Mostra um tooltip resumindo nome, tipo, descricao e atributos do item.
     showItemTooltip(item, pointerX, pointerY) {
         this.hideItemTooltip();
 
@@ -1986,6 +2006,7 @@ export default class MapScene extends Phaser.Scene {
         return cleanName.length > 8 ? `${cleanName.slice(0, 7)}.` : cleanName;
     }
 
+    // Mantem a camera centralizada no jogador local.
     updateCamera() {
         const visualPlayer = this.visualPlayers[this.myPlayerId];
 
@@ -2004,6 +2025,7 @@ export default class MapScene extends Phaser.Scene {
         return { x: 100, y: 100 };
     }
 
+    // Carrega apenas os chunks proximos da camera para reduzir custo de renderizacao.
     loadVisibleChunks() {
         const focus = this.getFocusPosition();
         const playerChunkX = Math.floor(focus.x / this.chunkSize);
@@ -2016,6 +2038,7 @@ export default class MapScene extends Phaser.Scene {
         }
     }
 
+    // Materializa um chunk especifico do mapa no mundo Phaser.
     loadChunk(cx, cy) {
         const key = `map_chunk_${cx}_${cy}`;
 

@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { sendMessage, connectToServer } from "../network/socket.js";
 import { dynamicMusic } from "../audio/dynamicMusic.js";
 
+// Cena de entrada que concentra login, cadastro e conexao inicial com o servidor.
 export default class LoginScene extends Phaser.Scene {
     constructor() {
         super("LoginScene");
@@ -28,6 +29,7 @@ export default class LoginScene extends Phaser.Scene {
         this.load.image("loginBackground", "assets/login_background_whispers.png");
     }
 
+    // Cria o fundo, inicia a musica de menu e monta a interface HTML de autenticacao.
     create() {
         const width = this.cameras.main.width;
         const height = this.cameras.main.height;
@@ -44,6 +46,7 @@ export default class LoginScene extends Phaser.Scene {
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     }
 
+    // Monta o formulario visual e guarda referencias dos campos para interacao posterior.
     createLoginUI() {
         const containerHTML = `
     <div class="login-shell">
@@ -322,6 +325,7 @@ export default class LoginScene extends Phaser.Scene {
         requestAnimationFrame(() => this.usernameInput.focus());
     }
 
+    // Valida os campos do formulario e envia login ou cadastro pelo WebSocket.
     tryLogin() {
         if (this.isSubmitting) return;
 
@@ -364,6 +368,7 @@ export default class LoginScene extends Phaser.Scene {
         sendMessage({ tipo: "login", username, password });
     }
 
+    // Interpreta respostas do servidor relacionadas a autenticacao.
     handleServerMessage(data) {
         if (data.tipo === "loginSuccess") {
             this.scene.start("MapScene", {
@@ -377,6 +382,7 @@ export default class LoginScene extends Phaser.Scene {
         }
     }
 
+    // Bloqueia ou libera a UI enquanto uma requisicao de login/cadastro esta em andamento.
     setSubmitting(value) {
         this.isSubmitting = value;
         this.loginButton.disabled = value;
@@ -388,6 +394,7 @@ export default class LoginScene extends Phaser.Scene {
         this.errorText.textContent = message;
     }
 
+    // Alterna o formulario entre modo login e modo cadastro.
     setFormMode(mode) {
         this.formMode = mode;
         const isRegister = mode === "register";
@@ -421,6 +428,7 @@ export default class LoginScene extends Phaser.Scene {
         this.positionLoginContainer(width, height);
     }
 
+    // Faz a imagem de fundo cobrir toda a tela sem distorcer.
     resizeBackground(width, height) {
         const source = this.background.texture.getSourceImage();
         const coverScale = Math.max(width / source.width, height / source.height);
@@ -440,6 +448,7 @@ export default class LoginScene extends Phaser.Scene {
         this.loginContainer.setPosition(width / 2, y);
     }
 
+    // Remove listeners DOM para evitar vazamento ao trocar de cena.
     shutdown() {
         const root = this.loginContainer?.node;
         root?.querySelector("#loginForm")?.removeEventListener("submit", this.boundLoginSubmit);

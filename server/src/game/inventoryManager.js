@@ -1,7 +1,9 @@
 import { pool } from "../database/db.js";
 
+// Cache local de itens para evitar repetir a mesma consulta catalogo varias vezes.
 const itemCache = new Map();
 
+// Carrega a tabela de itens do banco uma unica vez por processo.
 export async function loadItems() {
     if (itemCache.size > 0) return itemCache;
 
@@ -16,6 +18,7 @@ export async function loadItems() {
     return itemCache;
 }
 
+// Monta o inventario completo do personagem juntando quantidade e metadados do item.
 export async function getInventory(characterId) {
     await loadItems();
 
@@ -43,6 +46,7 @@ export async function getInventory(characterId) {
     return result.rows.map(toPublicInventoryItem);
 }
 
+// Busca um item especifico do inventario, util para consumo e drop.
 export async function getInventoryItem(characterId, inventoryId) {
     await loadItems();
 
@@ -72,6 +76,7 @@ export async function getInventoryItem(characterId, inventoryId) {
     return toPublicInventoryItem(result.rows[0]);
 }
 
+// Adiciona um item ao inventario, reaproveitando slot quando ele for acumulavel.
 export async function addItemToInventory(characterId, itemId, quantity = 1) {
     await loadItems();
 
@@ -105,6 +110,7 @@ export async function addItemToInventory(characterId, itemId, quantity = 1) {
     return { success: true, item, quantity };
 }
 
+// Remove itens com transacao para manter quantidade e delecao consistentes.
 export async function removeItemFromInventory(characterId, inventoryId, quantity = 1) {
     await loadItems();
 
@@ -172,6 +178,7 @@ export async function removeItemFromInventory(characterId, inventoryId, quantity
     }
 }
 
+// Padroniza o formato dos itens enviados para outras partes do servidor e para o cliente.
 function toPublicInventoryItem(row) {
     return {
         inventoryId: row.id,

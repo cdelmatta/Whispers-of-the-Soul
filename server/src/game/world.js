@@ -4,8 +4,10 @@ import { getMobs, toPublicMobState, updateMobs } from "./mobManager.js";
 import { getChests, getDrops, toPublicChestState, toPublicDropState } from "./lootManager.js";
 import { getNpcs, toPublicNpcState } from "./npcManager.js";
 
+// Guarda o horario do ultimo tick para calcular deltaTime entre atualizacoes.
 let lastUpdateTime = Date.now();
 
+// Avanca a simulacao do mundo e repassa o tempo decorrido para jogadores e mobs.
 export function updateWorld() {
     const now = Date.now();
     const deltaTime = (now - lastUpdateTime) / 1000;
@@ -16,6 +18,7 @@ export function updateWorld() {
     updateMobs(deltaTime, getPlayers());
 }
 
+// Estado bruto do mundo inteiro, util para depuracao.
 export function getWorldState() {
     return {
         tipo: "worldState",
@@ -23,6 +26,7 @@ export function getWorldState() {
     };
 }
 
+// Monta um snapshot filtrado pelo AOI do jogador para economizar trafego.
 export function getWorldStateForPlayer(playerId) {
     const players = getPlayers();
     const mobs = getMobs();
